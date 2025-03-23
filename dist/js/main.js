@@ -1,1 +1,106 @@
-(()=>{var e={281:()=>{}},o={};function r(t){var n=o[t];if(void 0!==n)return n.exports;var l=o[t]={exports:{}};return e[t](l,l.exports,r),l.exports}r.n=e=>{var o=e&&e.__esModule?()=>e.default:()=>e;return r.d(o,{a:o}),o},r.d=(e,o)=>{for(var t in o)r.o(o,t)&&!r.o(e,t)&&Object.defineProperty(e,t,{enumerable:!0,get:o[t]})},r.o=(e,o)=>Object.prototype.hasOwnProperty.call(e,o),(()=>{"use strict";var e=r(281),o=r.n(e);console.log("best slider"),console.log("Hello"),console.log("One"),o()()})()})();
+/*
+ * ATTENTION: The "eval" devtool has been used (maybe by default in mode: "development").
+ * This devtool is neither made for production nor for readable output files.
+ * It uses "eval()" calls to create a separate source file in the browser devtools.
+ * If you are trying to read the output file, select a different devtool (https://webpack.js.org/configuration/devtool/)
+ * or disable the default devtool with "devtool: false".
+ * If you are looking for production-ready output files, see mode: "production" (https://webpack.js.org/configuration/mode/).
+ */
+/******/ (() => { // webpackBootstrap
+/******/ 	"use strict";
+/******/ 	var __webpack_modules__ = ({
+
+/***/ "./index.js":
+/*!******************!*\
+  !*** ./index.js ***!
+  \******************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+eval("__webpack_require__.r(__webpack_exports__);\n/* harmony import */ var _modules_timer__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./modules/timer */ \"./modules/timer.js\");\n/* harmony import */ var _modules_two__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./modules/two */ \"./modules/two.js\");\n// команда, которая импортирует слайдерМодуль с badScript.js\r\n\r\n\r\n\r\n// не забывай вызвать)\r\n(0,_modules_timer__WEBPACK_IMPORTED_MODULE_0__[\"default\"])('March 27, 2025 10:35:00');\r\n(0,_modules_two__WEBPACK_IMPORTED_MODULE_1__[\"default\"])();\r\n\n\n//# sourceURL=webpack:///./index.js?");
+
+/***/ }),
+
+/***/ "./modules/timer.js":
+/*!**************************!*\
+  !*** ./modules/timer.js ***!
+  \**************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+eval("__webpack_require__.r(__webpack_exports__);\n/* harmony export */ __webpack_require__.d(__webpack_exports__, {\n/* harmony export */   \"default\": () => (__WEBPACK_DEFAULT_EXPORT__)\n/* harmony export */ });\nconst timer = (deadline) => {\r\n  const timerHours = document.getElementById('timer-hours');\r\n  const timerMinutes = document.getElementById('timer-minutes');\r\n  const timerSeconds = document.getElementById('timer-seconds');\r\n  const getTimeRemaining = () => {\r\n    let dateStop = new Date(deadline).getTime();\r\n    let dateNow = new Date().getTime();\r\n    let timeRemaining = (dateStop - dateNow) / 1000;\r\n    let hours = Math.floor(timeRemaining / 60 / 60);\r\n    let minutes = Math.floor((timeRemaining / 60) % 60);\r\n    let seconds = Math.floor(timeRemaining % 60);\r\n    // ? 0 + часы, минуты, секунды / иначе просто часы, минуты, секи\r\n    hours = hours < 10 ? '0' + hours : hours;\r\n    minutes = minutes < 10 ? '0' + minutes : minutes;\r\n    seconds = seconds < 10 ? '0' + seconds : seconds;\r\n\r\n    return {\r\n      // если ключ и передаваемое значение одинаковы по названию, передаем ток значение\r\n      hours,\r\n      minutes,\r\n      seconds,\r\n      timeRemaining,\r\n      dateNow,\r\n    };\r\n  };\r\n  let getTime = getTimeRemaining();\r\n  if (getTime.dateNow < new Date(deadline).getTime()) {\r\n    const updateClock = () => {\r\n      getTime = getTimeRemaining();\r\n      timerHours.textContent = getTime.hours;\r\n      timerMinutes.textContent = getTime.minutes;\r\n      timerSeconds.textContent = getTime.seconds;\r\n      if (getTime.timeRemaining <= 0) {\r\n        clearInterval(intervalId);\r\n      }\r\n    };\r\n    const intervalId = setInterval(updateClock, 1000);\r\n    updateClock();\r\n  }\r\n};\r\n\r\n/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (timer);\r\n\n\n//# sourceURL=webpack:///./modules/timer.js?");
+
+/***/ }),
+
+/***/ "./modules/two.js":
+/*!************************!*\
+  !*** ./modules/two.js ***!
+  \************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+eval("__webpack_require__.r(__webpack_exports__);\n/* harmony export */ __webpack_require__.d(__webpack_exports__, {\n/* harmony export */   \"default\": () => (__WEBPACK_DEFAULT_EXPORT__)\n/* harmony export */ });\nconst hiMessage = () => {\r\n  let today = new Date();\r\n  let year = today.getFullYear();\r\n  let hour = today.getHours();\r\n  let endOfYear = new Date(year, 11, 31);\r\n  let newYear = Math.ceil((endOfYear - today) / (1000 * 60 * 60 * 24)); // Количество дней до нг\r\n\r\n  let timeOfDay = '';\r\n\r\n  switch (true) {\r\n    case hour >= 6 && hour < 12:\r\n      timeOfDay = 'Доброе Утро';\r\n      break;\r\n    case hour >= 12 && hour < 18:\r\n      timeOfDay = 'Добрый День';\r\n      break;\r\n    case hour >= 18 && hour < 22:\r\n      timeOfDay = 'Добрый Вечер';\r\n      break;\r\n    default:\r\n      timeOfDay = 'Доброй Ночи';\r\n  }\r\n  const getDayOfWeek = () => {\r\n    const daysOfWeek = [\r\n      'Воскресенье', // 0\r\n      'Понедельник', // 1\r\n      'Вторник', // 2\r\n      'Среда', // 3\r\n      'Четверг', // 4\r\n      'Пятница', // 5\r\n      'Суббота', // 6\r\n    ];\r\n    return daysOfWeek[today.getDay()];\r\n  };\r\n  const dayName = getDayOfWeek();\r\n\r\n  const sayMessage = () => {\r\n    console.log(`\r\n      ${timeOfDay}\r\n      Сегодня: ${dayName}\r\n      Текущее время: ${today.toLocaleTimeString()}\r\n      До нового года осталось: ${newYear} дней\r\n      `);\r\n  };\r\n  sayMessage();\r\n};\r\n/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (hiMessage);\r\n\n\n//# sourceURL=webpack:///./modules/two.js?");
+
+/***/ })
+
+/******/ 	});
+/************************************************************************/
+/******/ 	// The module cache
+/******/ 	var __webpack_module_cache__ = {};
+/******/ 	
+/******/ 	// The require function
+/******/ 	function __webpack_require__(moduleId) {
+/******/ 		// Check if module is in cache
+/******/ 		var cachedModule = __webpack_module_cache__[moduleId];
+/******/ 		if (cachedModule !== undefined) {
+/******/ 			return cachedModule.exports;
+/******/ 		}
+/******/ 		// Create a new module (and put it into the cache)
+/******/ 		var module = __webpack_module_cache__[moduleId] = {
+/******/ 			// no module.id needed
+/******/ 			// no module.loaded needed
+/******/ 			exports: {}
+/******/ 		};
+/******/ 	
+/******/ 		// Execute the module function
+/******/ 		__webpack_modules__[moduleId](module, module.exports, __webpack_require__);
+/******/ 	
+/******/ 		// Return the exports of the module
+/******/ 		return module.exports;
+/******/ 	}
+/******/ 	
+/************************************************************************/
+/******/ 	/* webpack/runtime/define property getters */
+/******/ 	(() => {
+/******/ 		// define getter functions for harmony exports
+/******/ 		__webpack_require__.d = (exports, definition) => {
+/******/ 			for(var key in definition) {
+/******/ 				if(__webpack_require__.o(definition, key) && !__webpack_require__.o(exports, key)) {
+/******/ 					Object.defineProperty(exports, key, { enumerable: true, get: definition[key] });
+/******/ 				}
+/******/ 			}
+/******/ 		};
+/******/ 	})();
+/******/ 	
+/******/ 	/* webpack/runtime/hasOwnProperty shorthand */
+/******/ 	(() => {
+/******/ 		__webpack_require__.o = (obj, prop) => (Object.prototype.hasOwnProperty.call(obj, prop))
+/******/ 	})();
+/******/ 	
+/******/ 	/* webpack/runtime/make namespace object */
+/******/ 	(() => {
+/******/ 		// define __esModule on exports
+/******/ 		__webpack_require__.r = (exports) => {
+/******/ 			if(typeof Symbol !== 'undefined' && Symbol.toStringTag) {
+/******/ 				Object.defineProperty(exports, Symbol.toStringTag, { value: 'Module' });
+/******/ 			}
+/******/ 			Object.defineProperty(exports, '__esModule', { value: true });
+/******/ 		};
+/******/ 	})();
+/******/ 	
+/************************************************************************/
+/******/ 	
+/******/ 	// startup
+/******/ 	// Load entry module and return exports
+/******/ 	// This entry module can't be inlined because the eval devtool is used.
+/******/ 	var __webpack_exports__ = __webpack_require__("./index.js");
+/******/ 	
+/******/ })()
+;

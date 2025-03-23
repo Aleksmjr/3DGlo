@@ -1,10 +1,7 @@
 // команда, которая импортирует слайдерМодуль с badScript.js
-import sliderModule from './modules/badScript';
 
-import getOne from './modules/one';
-import getTwo from './modules/two';
-
+import timer from './modules/timer';
+import hiMessage from './modules/two';
 // не забывай вызвать)
-sliderModule();
-getOne();
-getTwo();
+timer('March 27, 2025 10:35:00');
+hiMessage();
