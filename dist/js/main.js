@@ -16,7 +16,37 @@
   \******************/
 /***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
 
-eval("__webpack_require__.r(__webpack_exports__);\n/* harmony import */ var _modules_timer__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./modules/timer */ \"./modules/timer.js\");\n/* harmony import */ var _modules_two__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./modules/two */ \"./modules/two.js\");\n// команда, которая импортирует слайдерМодуль с badScript.js\r\n\r\n\r\n\r\n// не забывай вызвать)\r\n(0,_modules_timer__WEBPACK_IMPORTED_MODULE_0__[\"default\"])('March 27, 2025 10:35:00');\r\n(0,_modules_two__WEBPACK_IMPORTED_MODULE_1__[\"default\"])();\r\n\n\n//# sourceURL=webpack:///./index.js?");
+eval("__webpack_require__.r(__webpack_exports__);\n/* harmony import */ var _modules_timer__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./modules/timer */ \"./modules/timer.js\");\n/* harmony import */ var _modules_todayDate__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./modules/todayDate */ \"./modules/todayDate.js\");\n/* harmony import */ var _modules_menu__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./modules/menu */ \"./modules/menu.js\");\n/* harmony import */ var _modules_modal__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./modules/modal */ \"./modules/modal.js\");\n/* harmony import */ var _modules_scrollAnimation__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./modules/scrollAnimation */ \"./modules/scrollAnimation.js\");\n// команда, которая импортирует слайдерМодуль с badScript.js\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n// не забывай вызвать)\r\n(0,_modules_timer__WEBPACK_IMPORTED_MODULE_0__[\"default\"])('March 27, 2025 10:35:00');\r\n(0,_modules_todayDate__WEBPACK_IMPORTED_MODULE_1__[\"default\"])();\r\n(0,_modules_menu__WEBPACK_IMPORTED_MODULE_2__[\"default\"])();\r\n(0,_modules_modal__WEBPACK_IMPORTED_MODULE_3__[\"default\"])();\r\n(0,_modules_scrollAnimation__WEBPACK_IMPORTED_MODULE_4__[\"default\"])();\r\n\n\n//# sourceURL=webpack:///./index.js?");
+
+/***/ }),
+
+/***/ "./modules/menu.js":
+/*!*************************!*\
+  !*** ./modules/menu.js ***!
+  \*************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+eval("__webpack_require__.r(__webpack_exports__);\n/* harmony export */ __webpack_require__.d(__webpack_exports__, {\n/* harmony export */   \"default\": () => (__WEBPACK_DEFAULT_EXPORT__)\n/* harmony export */ });\nconst menu = () => {\r\n  const menuBtn = document.querySelector('.menu');\r\n  const menu = document.querySelector('menu');\r\n  const closeBtn = menu.querySelector('.close-btn');\r\n  const menuItems = menu.querySelectorAll('ul>li>a');\r\n\r\n  const handleMenu = () => {\r\n    // if (!menu.style.transform) {\r\n    //   menu.style.transform = `translateX(0)`;\r\n    // } else {\r\n    //   menu.style.transform = ``;\r\n    // }\r\n    menu.classList.toggle('active-menu');\r\n  };\r\n\r\n  menuBtn.addEventListener('click', handleMenu);\r\n  closeBtn.addEventListener('click', handleMenu);\r\n\r\n  menuItems.forEach((el) => el.addEventListener('click', handleMenu));\r\n};\r\n\r\n/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (menu);\r\n\n\n//# sourceURL=webpack:///./modules/menu.js?");
+
+/***/ }),
+
+/***/ "./modules/modal.js":
+/*!**************************!*\
+  !*** ./modules/modal.js ***!
+  \**************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+eval("__webpack_require__.r(__webpack_exports__);\n/* harmony export */ __webpack_require__.d(__webpack_exports__, {\n/* harmony export */   \"default\": () => (__WEBPACK_DEFAULT_EXPORT__)\n/* harmony export */ });\nconst modal = () => {\r\n  const modal = document.querySelector('.popup');\r\n  const buttons = document.querySelectorAll('.popup-btn');\r\n  const modalClose = document.querySelector('.popup-close');\r\n\r\n  modal.style.visibility = 'hidden'; // Скрываем его с помощью visibility\r\n  modal.style.opacity = 0; // Начальная непрозрачность\r\n\r\n  // Проверка на ширину экрана\r\n  if (window.innerWidth < 768) {\r\n    // Если экран меньше 768px, анимация отключается\r\n    modal.style.transition = 'none';\r\n  } else {\r\n    // Иначе, добавляем анимацию\r\n    modal.style.transition = 'opacity 2s ease';\r\n  }\r\n\r\n  buttons.forEach((event) => {\r\n    event.addEventListener('click', () => {\r\n      modal.style.display = 'block';\r\n      setTimeout(() => {\r\n        modal.style.visibility = 'visible';\r\n        modal.style.opacity = 1;\r\n      }, 10);\r\n    });\r\n  });\r\n  modalClose.addEventListener('click', () => {\r\n    modal.style.opacity = 0;\r\n\r\n    setTimeout(() => {\r\n      modal.style.visibility = 'hidden';\r\n      modal.style.display = 'none';\r\n    }, 1300);\r\n  });\r\n};\r\n\r\n/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (modal);\r\n\n\n//# sourceURL=webpack:///./modules/modal.js?");
+
+/***/ }),
+
+/***/ "./modules/scrollAnimation.js":
+/*!************************************!*\
+  !*** ./modules/scrollAnimation.js ***!
+  \************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+eval("__webpack_require__.r(__webpack_exports__);\n/* harmony export */ __webpack_require__.d(__webpack_exports__, {\n/* harmony export */   \"default\": () => (__WEBPACK_DEFAULT_EXPORT__)\n/* harmony export */ });\nconst scrollAnimation = () => {\r\n  let scrollItems = document.querySelectorAll('ul > li > a');\r\n\r\n  scrollItems.forEach((item) => {\r\n    item.addEventListener('click', (event) => {\r\n      event.preventDefault();\r\n\r\n      const target = document.querySelector(item.getAttribute('href')); // Находим элемент по ID\r\n      if (target) {\r\n        target.scrollIntoView({\r\n          behavior: 'smooth',\r\n          block: 'center',\r\n          inline: 'start',\r\n        });\r\n      }\r\n    });\r\n  });\r\n};\r\n\r\n/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (scrollAnimation);\r\n\n\n//# sourceURL=webpack:///./modules/scrollAnimation.js?");
 
 /***/ }),
 
@@ -30,13 +60,13 @@ eval("__webpack_require__.r(__webpack_exports__);\n/* harmony export */ __webpac
 
 /***/ }),
 
-/***/ "./modules/two.js":
-/*!************************!*\
-  !*** ./modules/two.js ***!
-  \************************/
+/***/ "./modules/todayDate.js":
+/*!******************************!*\
+  !*** ./modules/todayDate.js ***!
+  \******************************/
 /***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
 
-eval("__webpack_require__.r(__webpack_exports__);\n/* harmony export */ __webpack_require__.d(__webpack_exports__, {\n/* harmony export */   \"default\": () => (__WEBPACK_DEFAULT_EXPORT__)\n/* harmony export */ });\nconst hiMessage = () => {\r\n  let today = new Date();\r\n  let year = today.getFullYear();\r\n  let hour = today.getHours();\r\n  let endOfYear = new Date(year, 11, 31);\r\n  let newYear = Math.ceil((endOfYear - today) / (1000 * 60 * 60 * 24)); // Количество дней до нг\r\n\r\n  let timeOfDay = '';\r\n\r\n  switch (true) {\r\n    case hour >= 6 && hour < 12:\r\n      timeOfDay = 'Доброе Утро';\r\n      break;\r\n    case hour >= 12 && hour < 18:\r\n      timeOfDay = 'Добрый День';\r\n      break;\r\n    case hour >= 18 && hour < 22:\r\n      timeOfDay = 'Добрый Вечер';\r\n      break;\r\n    default:\r\n      timeOfDay = 'Доброй Ночи';\r\n  }\r\n  const getDayOfWeek = () => {\r\n    const daysOfWeek = [\r\n      'Воскресенье', // 0\r\n      'Понедельник', // 1\r\n      'Вторник', // 2\r\n      'Среда', // 3\r\n      'Четверг', // 4\r\n      'Пятница', // 5\r\n      'Суббота', // 6\r\n    ];\r\n    return daysOfWeek[today.getDay()];\r\n  };\r\n  const dayName = getDayOfWeek();\r\n\r\n  const sayMessage = () => {\r\n    console.log(`\r\n      ${timeOfDay}\r\n      Сегодня: ${dayName}\r\n      Текущее время: ${today.toLocaleTimeString()}\r\n      До нового года осталось: ${newYear} дней\r\n      `);\r\n  };\r\n  sayMessage();\r\n};\r\n/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (hiMessage);\r\n\n\n//# sourceURL=webpack:///./modules/two.js?");
+eval("__webpack_require__.r(__webpack_exports__);\n/* harmony export */ __webpack_require__.d(__webpack_exports__, {\n/* harmony export */   \"default\": () => (__WEBPACK_DEFAULT_EXPORT__)\n/* harmony export */ });\nconst hiMessage = () => {\r\n  let today = new Date();\r\n  let year = today.getFullYear();\r\n  let hour = today.getHours();\r\n  let endOfYear = new Date(year, 11, 31);\r\n  let newYear = Math.ceil((endOfYear - today) / (1000 * 60 * 60 * 24)); // Количество дней до нг\r\n\r\n  let timeOfDay = '';\r\n\r\n  switch (true) {\r\n    case hour >= 6 && hour < 12:\r\n      timeOfDay = 'Доброе Утро';\r\n      break;\r\n    case hour >= 12 && hour < 18:\r\n      timeOfDay = 'Добрый День';\r\n      break;\r\n    case hour >= 18 && hour < 22:\r\n      timeOfDay = 'Добрый Вечер';\r\n      break;\r\n    default:\r\n      timeOfDay = 'Доброй Ночи';\r\n  }\r\n  const getDayOfWeek = () => {\r\n    const daysOfWeek = [\r\n      'Воскресенье', // 0\r\n      'Понедельник', // 1\r\n      'Вторник', // 2\r\n      'Среда', // 3\r\n      'Четверг', // 4\r\n      'Пятница', // 5\r\n      'Суббота', // 6\r\n    ];\r\n    return daysOfWeek[today.getDay()];\r\n  };\r\n  const dayName = getDayOfWeek();\r\n\r\n  const sayMessage = () => {\r\n    console.log(`\r\n      ${timeOfDay}\r\n      Сегодня: ${dayName}\r\n      Текущее время: ${today.toLocaleTimeString()}\r\n      До нового года осталось: ${newYear} дней\r\n      `);\r\n  };\r\n  sayMessage();\r\n};\r\n/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (hiMessage);\r\n\n\n//# sourceURL=webpack:///./modules/todayDate.js?");
 
 /***/ })
 
