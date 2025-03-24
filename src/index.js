@@ -5,6 +5,7 @@ import hiMessage from './modules/todayDate';
 import menu from './modules/menu';
 import modal from './modules/modal';
 import scrollAnimation from './modules/scrollAnimation';
+import validate from './modules/validate';
 
 // не забывай вызвать)
 timer('March 27, 2025 10:35:00');
@@ -12,3 +13,4 @@ hiMessage();
 menu();
 modal();
 scrollAnimation();
+validate();
