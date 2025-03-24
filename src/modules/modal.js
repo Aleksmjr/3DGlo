@@ -1,7 +1,6 @@
 const modal = () => {
   const modal = document.querySelector('.popup');
   const buttons = document.querySelectorAll('.popup-btn');
-  const modalClose = document.querySelector('.popup-close');
 
   modal.style.visibility = 'hidden'; // Скрываем его с помощью visibility
   modal.style.opacity = 0; // Начальная непрозрачность
@@ -24,13 +23,17 @@ const modal = () => {
       }, 10);
     });
   });
-  modalClose.addEventListener('click', () => {
-    modal.style.opacity = 0;
 
-    setTimeout(() => {
-      modal.style.visibility = 'hidden';
-      modal.style.display = 'none';
-    }, 1300);
+  modal.addEventListener('click', (e) => {
+    if (
+      !e.target.closest('.popup-content') || // Клик вне контентной области
+      e.target.classList.contains('popup-close') // Или на кнопку закрытия
+    ) {
+      modal.style.opacity = 0;
+      setTimeout(() => {
+        modal.style.visibility = 'hidden';
+      }, 500);
+    }
   });
 };
 

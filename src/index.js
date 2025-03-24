@@ -6,6 +6,7 @@ import menu from './modules/menu';
 import modal from './modules/modal';
 import scrollAnimation from './modules/scrollAnimation';
 import validate from './modules/validate';
+import tabs from './modules/tabs';
 
 // не забывай вызвать)
 timer('March 27, 2025 10:35:00');
@@ -14,3 +15,4 @@ menu();
 modal();
 scrollAnimation();
 validate();
+tabs();

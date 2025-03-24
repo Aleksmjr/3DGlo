@@ -1,22 +1,21 @@
 const menu = () => {
-  const menuBtn = document.querySelector('.menu');
-  const menu = document.querySelector('menu');
-  const closeBtn = menu.querySelector('.close-btn');
-  const menuItems = menu.querySelectorAll('ul>li>a');
+  const menuBtn = document.querySelector('.menu'); // Кнопка бургера
+  const menu = document.querySelector('menu'); // Само меню
 
-  const handleMenu = () => {
-    // if (!menu.style.transform) {
-    //   menu.style.transform = `translateX(0)`;
-    // } else {
-    //   menu.style.transform = ``;
-    // }
-    menu.classList.toggle('active-menu');
+  const toggleMenu = (event) => {
+    const isMenuClick = menu.contains(event.target); // Клик внутри меню
+    const isMenuBtnClick = menuBtn.contains(event.target); // Клик по бургеру
+    const isCloseBtnClick = event.target.classList.contains('close-btn'); // Клик по крестику
+    const isMenuItemClick = event.target.closest('ul>li>a'); // Клик по пункту меню
+
+    if (isMenuBtnClick) {
+      menu.classList.add('active-menu'); // Открываем меню
+    } else if (!isMenuClick || isCloseBtnClick || isMenuItemClick) {
+      menu.classList.remove('active-menu'); // Закрываем меню
+    }
   };
 
-  menuBtn.addEventListener('click', handleMenu);
-  closeBtn.addEventListener('click', handleMenu);
-
-  menuItems.forEach((el) => el.addEventListener('click', handleMenu));
+  document.addEventListener('click', toggleMenu); // Один обработчик на документе
 };
 
 export default menu;
