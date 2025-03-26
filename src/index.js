@@ -7,6 +7,7 @@ import modal from './modules/modal';
 import scrollAnimation from './modules/scrollAnimation';
 import validate from './modules/validate';
 import tabs from './modules/tabs';
+import slider from './modules/slider';
 
 // не забывай вызвать)
 timer('March 27, 2025 10:35:00');
@@ -16,3 +17,4 @@ modal();
 scrollAnimation();
 validate();
 tabs();
+slider()
